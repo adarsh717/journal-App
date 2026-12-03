@@ -1,3 +1,4 @@
+
 name: Journal Build
 
 on:
@@ -13,16 +14,35 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    # Start MongoDB for tests
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    # MongoDB connection for Spring Boot
+    env:
+      SPRING_DATA_MONGODB_URI: mongodb://localhost:27017/journal
+
     steps:
+      # 1. Checkout source code
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # 2. Setup Java
       - name: Setup JDK
         uses: actions/setup-java@v4
         with:
-          java-version: '24'
+          java-version: '17'
           distribution: 'temurin'
           cache: maven
 
+      # 3. Build and run tests
       - name: Build with Maven
         run: mvn -B clean verify
