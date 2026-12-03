@@ -1,7 +1,7 @@
 spring:
   data:
     mongodb:
-      uri: mongodb+srv://adarshdb:adarshdb_123@cluster0.2e7tyfg.mongodb.net/journaldb?retryWrites=true&w=majority
+      uri: ${MONGODB_URI}
       database: journal
       auto-index-creation: true
 server:
