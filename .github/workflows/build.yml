@@ -14,7 +14,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    # Start MongoDB for tests
+    permissions:
+      contents: read
+      pull-requests: read
+
     services:
       mongodb:
         image: mongo:7
@@ -26,16 +29,15 @@ jobs:
           --health-timeout 5s
           --health-retries 5
 
-    # MongoDB connection for Spring Boot
     env:
       SPRING_DATA_MONGODB_URI: mongodb://localhost:27017/journal
 
     steps:
-      # 1. Checkout source code
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      # 2. Setup Java
       - name: Setup JDK
         uses: actions/setup-java@v4
         with:
@@ -43,6 +45,12 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      # 3. Build and run tests
-      - name: Build with Maven
-        run: mvn -B clean verify
+      - name: Build and SonarQube Analysis
+        run: >
+          mvn -B clean verify
+          org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          -Dsonar.organization=adarsh717
+          -Dsonar.projectKey=adarsh717_journal-App
+          -Dsonar.host.url=https://sonarcloud.io
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
