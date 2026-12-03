@@ -1,0 +1,18 @@
+<configuration>
+
+    <appender name="myFileAppender" class="ch.qos.logback.core.FileAppender">
+        <file>
+            journalApp.log
+        </file>
+        <endcoder>
+            <pattern>
+                %d{} [] %
+            </pattern>
+        </endcoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="myFileAppender"/>
+    </root>
+
+</configuration>
