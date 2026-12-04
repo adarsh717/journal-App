@@ -4,14 +4,11 @@ import com.adarsh.journal.Entity.User;
 import com.adarsh.journal.repository.UserRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.bson.types.ObjectId;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-
 import java.util.List;
 import java.util.Optional;
-import java.util.logging.Logger;
 
 @Component
 @Slf4j

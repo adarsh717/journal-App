@@ -25,7 +25,7 @@ public class JournalEntryController {
     private UserService userService;
 
     @GetMapping
-    public ResponseEntity<?> getAllJournalEntryOfUser(){
+    public ResponseEntity<List<JournalEntry>> getAllJournalEntryOfUser(){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String userName = authentication.getName();
         User user = userService.findByUserName(userName);
@@ -57,7 +57,7 @@ public class JournalEntryController {
     }
 
     @DeleteMapping("id/{myId}")
-    public ResponseEntity<?> deleteEntryById(@PathVariable ObjectId myId){
+    public ResponseEntity<JournalEntry> deleteEntryById(@PathVariable ObjectId myId){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String userName = authentication.getName();
         journalEntryService.removeEntry(myId,userName);
@@ -66,7 +66,7 @@ public class JournalEntryController {
     }
 
     @PutMapping("/id/{id}")
-    public ResponseEntity<?> updateById(@PathVariable ObjectId id , @RequestBody JournalEntry newEntry){
+    public ResponseEntity<JournalEntry> updateById(@PathVariable ObjectId id , @RequestBody JournalEntry newEntry){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String userName = authentication.getName();
         User user = userService.findByUserName(userName);
@@ -82,7 +82,6 @@ public class JournalEntryController {
                 return new ResponseEntity<>(HttpStatus.OK);
             }
         }
-
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 }
