@@ -4,6 +4,3 @@ spring:
       uri: ${MONGODB_URI}
       database: journal
       auto-index-creation: true
-
-
-
