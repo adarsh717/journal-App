@@ -16,7 +16,7 @@ public class AdminController {
     private UserService userService;
 
     @GetMapping("/all-users")
-    public ResponseEntity<?> getAllUsers(){
+    public ResponseEntity<List<User>> getAllUsers(){
         List<User> all = userService.getAll();
 
         if (all != null && !all.isEmpty()){

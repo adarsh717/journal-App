@@ -1,5 +1,17 @@
+
 <configuration>
 
+    <!-- Console Appender -->
+    <appender name="consoleAppender"
+              class="ch.qos.logback.core.ConsoleAppender">
+
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+
+    </appender>
+
+    <!-- File Appender -->
     <appender name="myFileAppender"
               class="ch.qos.logback.core.FileAppender">
 
@@ -11,7 +23,9 @@
 
     </appender>
 
+    <!-- Root Logger -->
     <root level="INFO">
+        <appender-ref ref="consoleAppender"/>
         <appender-ref ref="myFileAppender"/>
     </root>
 
