@@ -1,0 +1,23 @@
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI}
+      database: journal
+      auto-index-creation: true
+  mail:
+        host: smtp.gmail.com
+        port: 587
+        username: ${MAIL_USERNAME}
+        password: ${MAIL_PASSWORD}
+        properties:
+          mail:
+            smtp:
+              auth: true
+              starttls:
+                enable: true
+server:
+  port: 9091
+
+elevenlabs:
+    api-key: ${ELEVENLABS_API_KEY}
+    voice-id: M7ji8g3YR2liLfqG26vX
